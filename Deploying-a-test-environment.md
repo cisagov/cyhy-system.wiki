@@ -1,5 +1,3 @@
-# Deploying a test environment #
-
 ## Prereqs ##
 
 - Have the following installed via `brew`:
