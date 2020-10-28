@@ -57,7 +57,7 @@ After the Terraform `apply` completes successfully, `ssh` into the reporter inst
 
 Reference documentation: [AWS: Extending a Linux file system after resizing a volume](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/recognize-expanded-volume-linux.html)
 
-To resize the filesystem on the reporter instance's _root_ volume:
+To resize the (ext4) filesystem on the reporter instance's _root_ volume:
 ```console
 $ sudo growpart /dev/nvme0n1 1   # Grow root volume partition
 CHANGED: partition=1 start=2048 old: size=41940959 end=41943007 new: size=104855519,end=104857567
@@ -68,7 +68,7 @@ old_desc_blocks = 3, new_desc_blocks = 7
 The filesystem on /dev/nvme0n1p1 is now 13106939 (4k) blocks long.
 ```
 
-To resize the filesystem on the reporter instance's _data_ volume:
+To resize the (XFS) filesystem on the reporter instance's _data_ volume:
 ```console
 $ sudo xfs_growfs -d /var/cyhy/reports/output  # Grow file system on data volume
 meta-data=/dev/nvme1n1           isize=512    agcount=4, agsize=13107200 blks
