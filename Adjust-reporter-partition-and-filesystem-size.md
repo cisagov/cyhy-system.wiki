@@ -67,3 +67,5 @@ To resize the filesystem on the reporter instance's _data_ volume:
 ```console
 $ sudo xfs_growfs -d /var/cyhy/reports/output  # Grow file system on data volume
 ```
+
+Note that you can use the command `lsblk` to view all block devices (including drives) attached to the instance.  You can also use `df -h` after resizing to verify that the mounted filesystems are indeed increased in size.
