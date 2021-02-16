@@ -11,3 +11,4 @@ for the Cyber Hygiene system and environments.
 ## Reporter
 
 - [[Adjust reporter partition and filesystem size]]
+- [[Generate a report manually]]
