@@ -9,7 +9,7 @@ isn't paused, then the reports aren't all generated from the same data.
 However, if the customer is not a federal agency or entity, this is not a
 concern and we can rerun for those customers individually when needed.
 
-You'll need to know the customer code for the report that failed, e.g. `DHS`.
+You'll need to know the customer ID for the report that failed, e.g. `DHS`.
 
 ## Prerequisites ##
 
@@ -36,12 +36,11 @@ ls -l | grep DHS
 -rw-r--r-- 1 cyhy cyhy 1954519 Feb 14 23:13 cyhy-DHS-2021-02-14T204331+0000.pdf
 ```
 
-Since the `cyhy` user owns all these reports, we want to become one with them
-and then generate the report, again using `DHS` as the example:
+Since the `cyhy` user owns all these reports, we want to generate
+the report as `cyhy`, again using `DHS` as the example:
 
 ```console
-sudo su cyhy
-cyhy-report --cyhy-section cyhy --scan-section scan --final --encrypt DHS
+sudo -u cyhy cyhy-report --cyhy-section cyhy --scan-section scan --final --encrypt DHS
 Generating report for DHS ... Done (encrypted)
 ```
 
@@ -85,15 +84,15 @@ Once the prompt opens inside the database, you'll want to find the email
 address from the specified ID, e.g. `DHS`.
 
 ```sh
-> db.requests.findOne({_id: "DHS"})
+> db.requests.findOne({_id: "DHS"})["agency"]["contacts"]
 ```
 
-In that output, find the `contacts` field and look for an entry whose type is
-`DISTRO`. If there's no such entry, use each of the email address entries whose
+In that output, look for an entry whose type is `DISTRO`. If there's no
+such entry, use each of the email address entries whose
 type is `TECHNICAL` instead.
 
 ```console
-    "contacts" : [
+[
       {
         "phone" : "xxx-xxx-xxxx",
         "type" : "TECHNICAL",
@@ -107,5 +106,5 @@ type is `TECHNICAL` instead.
         "email" : "distroname@example.org",
         "name" : "Distro Name"
       }
-    ]
+]
 ```
