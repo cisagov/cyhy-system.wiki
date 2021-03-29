@@ -55,7 +55,7 @@ ls -al | grep DHS
 ## Retrieving the report ##
 
 The CyHy Ops team is in charge of sending reports out, so the next step is to
-retrieve the report and then email it to them to send out.
+retrieve the report and then email it to them at `vulnerability@cisa.dhs.gov` to send out.
 
 From your local machine, `scp` the file to whatever directory you prefer,
 e.g. `.` for the current directory:
